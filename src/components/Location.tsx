@@ -1,5 +1,6 @@
 import { WEDDING } from '../data/wedding.ts';
 import { Icon } from './Icon.tsx';
+import VenueMap from './VenueMap.tsx';
 import Section, { Lines } from './Section.tsx';
 import { useCopy } from '../hooks/useCopy.ts';
 import { telDigits } from '../utils.ts';
@@ -7,10 +8,10 @@ import { aosBlock, btn } from '../styles/ui.ts';
 
 const MAP_FONT = 'Pretendard, sans-serif';
 
-/* Schematic map (content SVG — keeps its own geometry). */
+/* Schematic map (content SVG — keeps its own geometry): shown only when the Kakao map cannot load. */
 function SketchMap() {
   return (
-    <div {...aosBlock('relative mt-6 overflow-hidden rounded-md border border-line bg-map')}>
+    <div className="relative">
       <span className="absolute top-2 left-2 rounded-[4px] bg-white/90 px-2 py-0.5 text-xs text-muted">간략 약도 · 실제 축척과 다름</span>
       <svg className="block h-auto w-full" viewBox="0 0 342 220" role="img" aria-label="약도: 2호선 문래역 5번 출구에서 문래로를 따라 직진 300m, SK리더스뷰 4층 JK아트컨벤션">
         <rect width="342" height="220" fill="#eef1ef" />
@@ -51,7 +52,9 @@ export default function Location() {
         </p>
       </div>
 
-      <SketchMap />
+      <div {...aosBlock('mt-6 overflow-hidden rounded-md border border-line bg-map')}>
+        <VenueMap fallback={<SketchMap />} />
+      </div>
 
       <div {...aosBlock('od-grid mt-3 [--od-cols:3] [--od-gap:8px]')}>
         <a className={btn({ size: 'compact' })} target="_blank" rel="noopener noreferrer" href={venue.naverUrl}>네이버 지도</a>

@@ -4,6 +4,7 @@ import { useShell } from "./shellContext.ts";
 import { useToast } from "./Toast.tsx";
 import { Icon } from "./Icon.tsx";
 import { copyText, cx, prefersReducedMotion } from "../utils.ts";
+import { loadKakao, shareKakao } from "../kakao.ts";
 
 const THRESHOLD = 600;
 
@@ -20,6 +21,8 @@ export default function FloatingActions() {
   const { scrollerRef, locked } = useShell();
   const toast = useToast();
   const [past, setPast] = useState(false);
+
+  useEffect(loadKakao, []);
 
   useEffect(() => {
     const el = scrollerRef.current;
@@ -51,8 +54,10 @@ export default function FloatingActions() {
     document.getElementById("cover-title")?.focus({ preventScroll: true });
   };
   const share = async () => {
-    const { groom, bride, venue } = WEDDING;
+    if (shareKakao()) return;
+    // SDK missing or blocked: fall back to the device share sheet
     if (navigator.share) {
+      const { groom, bride, venue } = WEDDING;
       try {
         await navigator.share({
           title: `${groom.name} ♥︎ ${bride.name} 결혼합니다`,
@@ -64,7 +69,7 @@ export default function FloatingActions() {
         if (err instanceof DOMException && err.name === "AbortError") return;
       }
     }
-    toast("카카오톡 공유는 앱 키 연동 후 사용할 수 있어요");
+    toast("카카오톡 공유를 열지 못했어요. 링크 복사를 이용해 주세요");
   };
   const copyLink = async () => {
     const ok = await copyText(window.location.href);

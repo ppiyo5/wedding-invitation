@@ -38,6 +38,9 @@ export interface Venue {
   name: string;
   hall: string;
   address: string;
+  /** map pin (WGS84) */
+  lat: number;
+  lng: number;
   tel: string;
   naverUrl: string;
   kakaoUrl: string;
@@ -137,6 +140,8 @@ export const WEDDING: Wedding = {
     name: "JK아트컨벤션",
     hall: "4층 그랜드홀",
     address: "서울 영등포구 문래로 164 SK리더스뷰 4층",
+    lat: 37.51767,
+    lng: 126.90008,
     tel: "02-2628-9100",
     naverUrl: "https://naver.me/Gn0yrSdR",
     kakaoUrl: "https://kko.to/wglb57sXlG",
